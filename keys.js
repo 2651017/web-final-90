@@ -4,4 +4,6 @@
 const KEYS = {
   TMDB_KEY: "76343cd08b0b842d95b39c679d2f36e9",
   KOBIS_KEY: "4fad803dcf67424c7c38f78dd54175fe",
+  
 };
+
