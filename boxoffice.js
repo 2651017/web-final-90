@@ -25,15 +25,24 @@ loadBoxOffice();
 
 // renderBoxOffice : KOBIS 박스오피스 배열 ⇒ 순위 목록을 그림(반환값 없음)
 // KOBIS는 숫자도 글자로 줍니다("152340"). 계산하거나 쉼표를 넣을 때는 Number()로 바꿉니다.
+
 function renderBoxOffice(movies) {
   const list = document.getElementById("boxoffice");
   let html = "";
+
   for (let i = 0; i < movies.length; i++) {
-  const m = movies[i]; {
+    const m = movies[i];
+
     html += `
       <li class="bo-item">
         <span class="bo-rank">${escapeHTML(m.rank)}</span>
-        <div class="bo-poster"><div class="poster-fallback">${escapeHTML(m.movieNm[0])}</div></div>
+
+        <div class="bo-poster" data-index="${i}">
+          <div class="poster-fallback">
+            ${escapeHTML(m.movieNm[0])}
+          </div>
+        </div>
+
         <div class="bo-info">
           <h2>${escapeHTML(m.movieNm)}</h2>
           <p>개봉 ${escapeHTML(m.openDt.trim() || "정보 없음")}</p>
@@ -42,13 +51,14 @@ function renderBoxOffice(movies) {
         </div>
       </li>`;
   }
-}
+
   list.innerHTML = html;
+
   if (movies.length === 0) {
     setState(list, "empty", "어제 박스오피스 자료가 없습니다.");
   }
-  // TODO 필수 6: TMDB 영화 포스터 매칭을 만들어 여기서 부르기(파일 끝의 4단계 주석)
 }
+
 
 // formatNumber : 숫자(글자도 됨) ⇒ 천 단위 쉼표 글자(#2, #3과 같음)
 function formatNumber(n) {
@@ -87,7 +97,7 @@ async function matchPosters(movies) {
       const year = m.openDt.trim().slice(0, 4);
 
       // 제목 검색 결과에서 포스터와 개봉 연도가 맞는 영화 찾기
-      const found = data.results.find(function (movie) {
+    const found = (data.results || []).find(function (movie) {
         return (
           movie.poster_path &&
           movie.release_date &&
