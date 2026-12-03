@@ -10,11 +10,17 @@ async function loadBoxOffice() {
   try {
     const data = await fetchJSON(kobisUrl("boxoffice/searchDailyBoxOfficeList", { targetDt: yesterday() }));
     setState(list, "done", "");
-    renderBoxOffice(data.boxOfficeResult.dailyBoxOfficeList);   // KOBIS 응답 경로
+
+const movies = data.boxOfficeResult.dailyBoxOfficeList;
+
+renderBoxOffice(movies);
+
+await matchPosters(movies);  // KOBIS 응답 경로
   } catch (err) {
     setState(list, "error", "박스오피스를 불러오지 못했습니다(" + err.message + ")");
   }
 }
+
 loadBoxOffice();
 
 // renderBoxOffice : KOBIS 박스오피스 배열 ⇒ 순위 목록을 그림(반환값 없음)
@@ -22,7 +28,8 @@ loadBoxOffice();
 function renderBoxOffice(movies) {
   const list = document.getElementById("boxoffice");
   let html = "";
-  for (const m of movies) {
+  for (let i = 0; i < movies.length; i++) {
+  const m = movies[i]; {
     html += `
       <li class="bo-item">
         <span class="bo-rank">${escapeHTML(m.rank)}</span>
@@ -35,6 +42,7 @@ function renderBoxOffice(movies) {
         </div>
       </li>`;
   }
+}
   list.innerHTML = html;
   if (movies.length === 0) {
     setState(list, "empty", "어제 박스오피스 자료가 없습니다.");
@@ -62,12 +70,50 @@ function changeText(m) {
   return "-";
 }
 
-/* TMDB 영화 포스터 매칭(필수 6, 여러분이 만듭니다): 영화마다 4단계
-   1. 찾기: 영화명으로 TMDB를 검색합니다. fetchJSON(tmdbUrl("search/movie", { query: m.movieNm }))
-   2. 고르기: 응답 data.results의 첫 결과에서 poster_path를 꺼냅니다.
-   3. 확인: 개봉 연도가 같은지 봅니다(m.openDt.slice(0, 4)와 release_date.slice(0, 4)). 다르면 다음 결과를 보거나 포기합니다.
-   4. 넣기: 찾으면 그 영화의 .bo-poster 안을 <img class="poster" src="posterUrl(poster_path, "w342")">로 바꾸고,
-      못 찾으면(0건, poster_path가 null, 오류) 대체 표지를 그대로 둡니다.
-   주의: 영화가 10편이라 TMDB 요청도 10번입니다. for...of 안에서 한 편씩 await해도 됩니다
-   (Promise.all로 한꺼번에 하는 방법은 수업 밖 문법이라 쓰면 출처 주석).
-   샘플 모드에서는 가상 영화라 포스터가 없어 모두 대체 표지로 남습니다(키를 넣으면 실제 포스터). */
+// TMDB에서 영화 포스터 찾기
+async function matchPosters(movies) {
+  const list = document.getElementById("boxoffice");
+
+  for (let i = 0; i < movies.length; i++) {
+    const m = movies[i];
+
+    try {
+      // 영화 제목으로 TMDB 검색
+      const data = await fetchJSON(
+        tmdbUrl("search/movie", { query: m.movieNm })
+      );
+
+      // KOBIS 개봉 연도
+      const year = m.openDt.trim().slice(0, 4);
+
+      // 제목 검색 결과에서 포스터와 개봉 연도가 맞는 영화 찾기
+      const found = data.results.find(function (movie) {
+        return (
+          movie.poster_path &&
+          movie.release_date &&
+          movie.release_date.slice(0, 4) === year
+        );
+      });
+
+      // 포스터가 있으면 화면에 표시
+      if (found) {
+        const posterBox = list.querySelector(
+          '.bo-poster[data-index="' + i + '"]'
+        );
+
+        if (posterBox) {
+          posterBox.innerHTML = `
+            <img
+              class="poster"
+              src="${posterUrl(found.poster_path, "w342")}"
+              alt="${escapeHTML(m.movieNm)} 포스터"
+            >
+          `;
+        }
+      }
+    } catch (err) {
+      // 포스터 검색에 실패하면 대체 표지를 그대로 사용
+      console.log(m.movieNm + " 포스터 검색 실패:", err.message);
+    }
+  }
+}
