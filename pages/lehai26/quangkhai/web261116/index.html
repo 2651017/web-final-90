@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>여상수 :: 내 영화 보드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home,movie" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="top">
+        <h1><span class="material-symbols-outlined">home</span> 내 영화 보드 <span class="material-symbols-outlined">movie</span> </h1>
+        <nav>
+            <ul>
+                <li><a href="#mine">보드</a></li>
+                <li><a href="#boxoffice">소개</a></li>
+                <li><a href="#detail.html">상세</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>요즘 내가 고른 영화 다섯 편</h2>
+        <p>포스터 위에 마우스를 올려 보세요.</p>
+    </section>
+
+
+    <main>
+        <pre id="out"></pre>
+
+
+<div class="toolbar">
+  <p id="count"></p>
+  <label for="sort">정렬</label>
+  <select id="sort" onchange="applySort()">
+    <option value="rating">평점순</option>
+    <option value="year">최신 개봉순</option>
+    <option value="title">제목순</option>
+    <option value="date">개봉일순</option>
+   <option value="year_r">최신 개봉 순서 </option>
+   <option value="rating_r">평점 높은 순서 </option>
+
+  </select>
+</div>
+
+
+        <section id="mine">
+            <h2>내 인생 영화 5편</h2>
+            <div class="board">
+
+                <article class="card">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w342/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg"
+                        alt="극장판 치이카와: 인어 섬의 비밀 포스터">
+                    <span class="badge">7.1</span>
+                    <div class="info">
+                        <h2>극장판 치이카와: 인어 섬의 비밀</h2>
+                        <p class="year">2026-07-24</p>
+                        <p class="overview">달콤한 보물과 맛있는 음식이 기다리는 섬, 그곳에 발을 들인 치이카와와 친구들은 귀여운 모험 뒤에 숨겨진 섬뜩한 진실과 마주한다.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w342/2DJCufz3Oa703PbLjNX1pM6MCG2.jpg"
+                        alt="너의 이름은 포스터">
+                    <span class="badge">8.4</span>
+                    <div class="info">
+                        <h2>너의 이름은</h2>
+                        <p class="year">2016-07-01</p>
+                        <p class="overview">서로의 이름조차 모른 채 몸이 뒤바뀌던 두 사람은 시간과 운명마저 가로질러, 사라져 가는 한 사람을 구하기 위해 기적을 좇는다.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w342/AfyuI3glMCBDFmNPj9PY6DwbgGp.jpg"
+                        alt="엔드 오브 에반게리온 포스터">
+                    <span class="badge">8.2</span>
+                    <div class="info">
+                        <h2>엔드 오브 에반게리온</h2>
+                        <p class="year">1997-07-19</p>
+                        <p class="overview">인류의 멸망과 자아의 붕괴가 동시에 시작된 순간, 소년은 세계를 끝낼 것인지 고통스러운 현실을 선택할 것인지 최후의 결단 앞에 선다.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w342/4TMkOnI6rCYxqD059aeeQSBv5mc.jpg"
+                        alt="명탐정 코난: 100만 달러의 펜타그램 포스터">
+                    <span class="badge">6.9</span>
+                    <div class="info">
+                        <h2>명탐정 코난: 100만 달러의 펜타그램</h2>
+                        <p class="year">2024-04-12</p>
+                        <p class="overview">괴도 키드가 노리는 전설의 보검, 검에 얽힌 가문의 비밀, 그리고 홋카이도를 뒤흔드는 살인사건이 맞물리며 코난은 보물 뒤에 감춰진 진실을
+                            추적한다.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w342/gl0jzn4BupSbL2qMVeqrjKkF9Js.jpg"
+                        alt="모노노케 히메 포스터">
+                    <span class="badge">8.3</span>
+                    <div class="info">
+                        <h2>모노노케 히메</h2>
+                        <p class="year">1997-07-12</p>
+                        <p class="overview">인간의 욕망이 숲의 신들을 피로 물들이는 전쟁 속에서, 저주받은 소년 아시타카는 인간과 자연 중 하나를 택하는 대신 증오로 뒤덮인 세계를
+                            끝낼
+                            길을
+                            찾아 나선다. </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="boxoffice">
+            <h2>일별 박스오피스 TOP 5</h2>
+            <p class="basis">KOBIS 기준일 2026-10-26</p>
+            <div class="board">
+                <article class="card">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w342/5TMyytCI5Pfc9c1eNsljiCdiB05.jpg"
+                        alt="극장판 치이카와: 인어 섬의 비밀 포스터">
+                    <span class="rank">1</span>
+                    <span class="badge">7.4</span>
+                    <div class="info">
+                        <h3>극장판 치이카와: 인어 섬의 비밀</h3>
+                        <p class="year">개봉 2026-07-24</p>
+                        <p class="audience">누적 23,394,977명</p>
+                        <p class="change up">-</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w342/c55ijsOdntj6P25vDwHLdgsBpmV.jpg"
+                        alt="암살자(들) 포스터">
+                    <span class="rank">2</span>
+                    <span class="badge">7.2</span>
+                    <div class="info">
+                        <h3>암살자(들)</h3>
+                        <p class="year">개봉 2026-09-23</p>
+                        <p class="audience">누적 3,382,132명</p>
+                        <p class="change up">-</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w342/wkm9BQLok7U2KihcCspCa663Qse.jpg"
+                        alt="실낙원 포스터">
+                    <span class="rank">3</span>
+                    <span class="badge">8.0</span>
+                    <div class="info">
+                        <h3>실낙원</h3>
+                        <p class="year">개봉 2026-10-21</p>
+                        <p class="audience">누적 112,193명</p>
+                        <p class="change up">-</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w342/w5OX3u2SpMVRU0sol0mtIaf4LSI.jpg"
+                        alt="타짜: 벨제붑의 노래 포스터">
+                    <span class="rank">4</span>
+                    <span class="badge">7.0</span>
+                    <div class="info">
+                        <h3>타짜: 벨제붑의 노래</h3>
+                        <p class="year">개봉 2026-09-23</p>
+                        <p class="audience">누적 2,006,488명</p>
+                        <p class="change up">-</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w342/LSGpoSAlitss0KOvVakkeUToZo.jpg"
+                        alt="클레이페이스 포스터">
+                    <span class="rank">5</span>
+                    <span class="badge">7.5</span>
+                    <div class="info">
+                        <h3>클레이페이스</h3>
+                        <p class="year">개봉 2026-10-19</p>
+                        <p class="audience">누적 84,051명</p>
+                        <p class="change up">-</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>이 사이트는 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다.
+            This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        <p>포스터와 영화 정보: TMDB (https://www.themoviedb.org)</p>
+        <p>박스오피스 데이터: 영화진흥위원회 영화관입장권통합전산망(KOBIS), 기준일 2026-10-26</p>
+    </footer>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+
+</body>
+
+</html>

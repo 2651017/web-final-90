@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기말 프로젝트 기획서 : 영화 플러스원</title>
+    <style>
+        :root {
+            --deep: #1f3a68;
+            --line: #d4dbe6;
+            --head: #e8eef7;
+            --bg: #f4f6fa;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 20px 28px 40px;
+            background: var(--bg);
+            color: #222;
+            font-family: "Pretendard", "Noto Sans KR", sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+
+        header {
+            border-bottom: 3px solid var(--deep);
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        header h1 {
+            color: var(--deep);
+            font-size: 28px;
+            margin: 0;
+        }
+
+        header p { margin: 5px 0; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        section {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px 18px;
+            min-width: 0;
+        }
+
+        .wide { grid-column: 1 / -1; }
+
+        h2 {
+            color: var(--deep);
+            font-size: 20px;
+            margin: 0 0 10px;
+        }
+
+        ul { margin: 0; padding-left: 22px; }
+        p { margin: 5px 0; }
+
+        .tbl { overflow-x: auto; }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 650px;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #c9d2e0;
+            padding: 7px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th { background: var(--head); }
+
+        code {
+            font-family: Consolas, monospace;
+            overflow-wrap: anywhere;
+        }
+
+        figure { margin: 0; }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            min-height: 140px;
+            max-height: 500px;
+            object-fit: contain;
+            border: 1px solid #c9d2e0;
+            background: #f4f6fa;
+        }
+
+        figcaption {
+            font-size: 14px;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .sk {
+            display: flex;
+            gap: 12px;
+        }
+
+        .sk figure {
+            flex: 1;
+            min-width: 0;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 14px; }
+            .grid { grid-template-columns: 1fr; }
+            .wide { grid-column: auto; }
+            .sk { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>기말 프로젝트 기획서</h1>
+        <p>영화 플러스원 / https://quangkhai030215.github.io/web-final/plan/</p>
+    </header>
+
+    <div class="grid">
+
+        <section>
+            <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+            <ul>
+                <li>이름 : (짠광카이)</li>
+                <li>GitHub 아이디 : quangkhai030215</li>
+                <li>사이트 이름 : 영화 플러스원</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+            <p><b>한 줄</b> : 상영 중인 영화와 박스오피스 정보를 확인하고 보고 싶은 영화를 찾는 사람들을 위한 사이트</p>
+            <ul>
+                <li>보드 : 현재 상영 중인 영화 목록, 영화 평점, 검색, 정렬 및 찜 기능</li>
+                <li>박스오피스 : 일일 박스오피스 상위 10편의 순위, 영화 제목, 관객 수와 포스터</li>
+                <li>상세 : 영화 장르, 개봉일, 상영시간, 줄거리 등 상세 정보</li>
+            </ul>
+        </section>
+
+        <section class="wide">
+            <h2>3. 플러스원 페이지 : 오늘 달려도 될까?</h2>
+            <p>현재 날씨와 미세먼지 정보를 확인하고 기온, 강수확률, 풍속 및 대기질을 분석하여 오늘 야외에서 달리기 좋은지 알려 주는 페이지</p>
+
+            <div class="tbl">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>API</th>
+                            <th>제공기관</th>
+                            <th>대표 요청 주소</th>
+                            <th>키 이름</th>
+                            <th>키 발급 상태</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>기상청 단기예보 조회서비스</td>
+                            <td>기상청 (공공데이터포털)</td>
+                            <td><code>https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst?serviceKey=KEY&numOfRows=100&pageNo=1&dataType=JSON&base_date=20261204&base_time=0500&nx=60&ny=127</code></td>
+                            <td><code>DATA_GO_KR_KEY</code></td>
+                            <td>신청 예정</td>
+                        </tr>
+                        <tr>
+                            <td>대기오염정보 조회 서비스</td>
+                            <td>한국환경공단 (공공데이터포털)</td>
+                            <td><code>https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMsrstnAcctoRltmMesureDnsty?serviceKey=KEY&returnType=json&numOfRows=100&pageNo=1&stationName=측정소명&dataTerm=DAILY&ver=1.0</code></td>
+                            <td><code>DATA_GO_KR_KEY</code></td>
+                            <td>신청 예정</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>※ 실제 API 사용 전 서비스 신청 및 승인 여부를 확인하고, 요청 주소의 날짜·시간·격자 좌표·측정소명을 실제 값으로 변경한다.</p>
+        </section>
+
+        <section>
+            <h2>4. 주소창 호출 결과</h2>
+            <figure>
+                <img src="call.png" alt="API 주소창 호출 결과">
+                <figcaption>call.png : 기상청 API 응답에서 예보 날짜, 시간, 기온, 강수확률 등의 정보를 확인한 화면</figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>5. 화면 스케치</h2>
+            <div class="sk">
+                <figure>
+                    <img src="sketch-board.jpg" alt="영화 보드 화면 스케치">
+                    <figcaption>보드 : 상영 중인 영화 목록과 평점, 검색 및 찜 기능을 보여 주는 화면</figcaption>
+                </figure>
+                <figure>
+                    <img src="sketch-plusone.jpg" alt="오늘 달려도 될까 화면 스케치">
+                    <figcaption>플러스원 페이지 : 날씨와 대기질을 확인하고 달리기 가능 여부를 알려 주는 화면</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+            <ul>
+                <li>누구에게 : 야외 운동과 달리기를 즐기는 친구, 학생 및 직장인</li>
+                <li>왜 쓸모 : 외출 전에 날씨와 미세먼지를 확인하여 안전하고 쾌적한 달리기 시간을 선택할 수 있다.</li>
+                <li>받고 싶은 페이지 : 러닝 거리와 운동 시간, 소모 칼로리를 기록하는 운동 기록 페이지</li>
+            </ul>
+        </section>
+
+        <section class="wide">
+            <h2>7. 13~15주차 일정과 위험, 대안</h2>
+            <ul>
+                <li>일정 : 13주차 기상청 및 대기질 API 신청과 데이터 호출 / 14주차 날씨와 대기질 표시, 달리기 추천 기준 구현 / 15주차 디자인 수정, 오류 점검, 모바일 화면 확인 및 GitHub Pages 배포</li>
+                <li>API 승인이나 호출이 늦어지면 ⇒ 먼저 승인된 기상청 API를 사용하고 대기질 정보는 임시 안내로 표시한다.</li>
+                <li>날씨 데이터가 일부 누락되면 ⇒ 제공되는 항목만 표시하고 누락된 정보는 확인할 수 없다고 안내한다.</li>
+            </ul>
+        </section>
+
+    </div>
+</body>
+</html>
