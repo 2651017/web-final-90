@@ -7,8 +7,7 @@ const CONFIG = {
   PAGES: [                      // PR로 받아 Merge한 동료 페이지(받은 뒤 내가 한 줄씩 더함)
      { id: "lehai26", name: "영화 plus one 페이지" } ,
     { id: "yeirmkim", name: "장소 명소 탐방" },
-  
-   { id: "faraaaway", name: "영화 ost 찾기" }
-
+    { id: "faraaaway", name: "영화 ost 찾기" }
+    { id: "030-4aud", name: "SNS 인증" },
   ]
 };
